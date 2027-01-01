@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light dark;
+  --page: #f6f7f9;
+  --card: #fff;
+  --ink: #1b1f27;
+  --quiet: #5b6473;
+  --line: #d9dde4;
+  --soft: #e4e7ec;
+  --blue: #1f5fd0;
+  --on-blue: #fff;
+  --red: #c22f2f;
+  --red-soft: #fbe3e1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #14171c;
+    --card: #1c2027;
+    --ink: #e8ebf0;
+    --quiet: #a3acba;
+    --line: #353b46;
+    --soft: #323843;
+    --blue: #7fb0ff;
+    --on-blue: #10203c;
+    --red: #ff8b82;
+    --red-soft: #472a2b;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+h1, h2, p, dl, dd, figure { margin: 0; }
+h1 { font-size: 26px; line-height: 1.25; }
+header p { color: var(--quiet); }
+a { color: var(--blue); }
+.blue-word { color: var(--blue); }
+.red-word { color: var(--red); }
+
+/* One term */
+article {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  scroll-margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+article:target { border-color: var(--blue); }
+article > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 16px;
+}
+h2 { font-size: 21px; line-height: 1.3; }
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover { text-decoration: underline; }
+time { color: var(--quiet); font-size: 14px; }
+.meaning { font-size: 18px; }
+dl { display: grid; gap: 8px; }
+dt { color: var(--quiet); font-size: 14px; }
+
+/* Pictures: one or two scenes, side by side when there is room */
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px 24px;
+}
+.scene { display: grid; gap: 6px; align-content: start; justify-items: start; }
+.scene svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 15px; line-height: 1.4; }
+button {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  color: var(--blue);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: var(--blue); color: var(--on-blue); }
+
+/* Shapes used inside the pictures */
+svg text { fill: var(--ink); font: 13px system-ui, sans-serif; }
+svg .middle { text-anchor: middle; }
+svg .frame { fill: none; stroke: var(--ink); stroke-width: 2; }
+svg .soft { fill: var(--soft); }
+svg .dash { fill: none; stroke: var(--quiet); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .blue { fill: var(--blue); }
+svg .on-blue { fill: var(--on-blue); }
+svg .blue-line { fill: none; stroke: var(--blue); stroke-width: 2; }
+svg .blue-dash { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .red { fill: var(--red); }
+svg .red-soft { fill: var(--red-soft); }
+svg .red-line { fill: none; stroke: var(--red); stroke-width: 2; }
+svg .quiet { fill: var(--quiet); }
+svg .quiet-line { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+
+/* Replay. Pictures are drawn as they look after the change.
+   .moves starts at --from; .appears starts hidden. */
+.moves, .appears { transition: transform 0.15s, opacity 0.15s; }
+.before .moves { transform: translateY(var(--from)); }
+.before .appears { opacity: 0; }
+.before .moves, .before .appears { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .moves, .appears { transition: none; }
+}

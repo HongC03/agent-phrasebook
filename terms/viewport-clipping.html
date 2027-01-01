@@ -1,0 +1,58 @@
+<header>
+  <h2>Viewport clipping</h2>
+  <time datetime="2027-01-01">1 January 2027</time>
+</header>
+
+<p class="meaning">Something reaches past the edge of the viewport, the part of the page you can see, so some of it is cut off.</p>
+
+<div class="scenes">
+  <figure class="scene">
+    <svg viewBox="0 0 320 242" role="img" aria-label="The video is taller than the screen. The Japanese line is on the screen, but the Chinese line is below the bottom edge.">
+      <rect class="red-soft" x="2" y="207" width="244" height="26"/>
+      <rect class="dash" x="2" y="2" width="244" height="231"/>
+      <rect class="frame" x="2" y="2" width="244" height="205"/>
+      <text class="quiet" x="12" y="22">The screen you see</text>
+      <rect class="blue" x="64" y="179" width="120" height="22" rx="4"/>
+      <text class="on-blue middle" x="124" y="195" lang="ja">明日も来てね</text>
+      <text class="red" x="10" y="225">Cut off</text>
+      <text class="red middle" x="124" y="225" lang="zh-Hant">明天也要來喔</text>
+      <path class="quiet-line" d="M258 2h8m-4 0v205m-4 0h8"/>
+      <text class="quiet middle" transform="translate(280 104) rotate(-90)">Screen: 1,024 px</text>
+      <path class="red-line" d="M292 2h8m-4 0v231m-4 0h8"/>
+      <text class="red middle" transform="translate(314 117) rotate(-90)">Video: 1,152 px</text>
+    </svg>
+    <figcaption><b>Before.</b> The subtitles were placed by the video's height, so the Chinese line fell off the screen.</figcaption>
+  </figure>
+
+  <figure class="scene">
+    <svg viewBox="0 0 320 242" role="img" aria-label="The video is still taller than the screen, but both subtitle lines are now on the screen.">
+      <rect class="dash" x="2" y="2" width="244" height="231"/>
+      <rect class="frame" x="2" y="2" width="244" height="205"/>
+      <text class="quiet" x="12" y="22">The screen you see</text>
+      <rect class="blue" x="64" y="153" width="120" height="22" rx="4"/>
+      <text class="on-blue middle" x="124" y="169" lang="ja">明日も来てね</text>
+      <rect class="blue" x="64" y="179" width="120" height="22" rx="4"/>
+      <text class="on-blue middle" x="124" y="195" lang="zh-Hant">明天也要來喔</text>
+      <path class="blue-line" d="M258 2h8m-4 0v205m-4 0h8"/>
+      <text class="middle" transform="translate(280 104) rotate(-90)">Screen: 1,024 px</text>
+      <path class="quiet-line" d="M292 2h8m-4 0v231m-4 0h8"/>
+      <text class="quiet middle" transform="translate(314 117) rotate(-90)">Video: 1,152 px</text>
+    </svg>
+    <figcaption><b>After the fix.</b> They are placed by the height you can see, so both lines stay on the screen.</figcaption>
+  </figure>
+</div>
+
+<dl>
+  <div>
+    <dt>Where I met it</dt>
+    <dd>In a browser extension that shows two subtitle languages on a streaming site. In full screen, the Chinese line was missing from the bottom.</dd>
+  </div>
+  <div>
+    <dt>Say it to an agent</dt>
+    <dd>"The bottom subtitle is cut off in full screen. Check for viewport clipping, and place it by the part of the player I can see, not by the video's size."</dd>
+  </div>
+  <div>
+    <dt>Source</dt>
+    <dd><a href="https://developer.mozilla.org/en-US/docs/Glossary/Viewport">MDN: Viewport</a></dd>
+  </div>
+</dl>

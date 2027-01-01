@@ -1,0 +1,67 @@
+<header>
+  <h2>Layout shift</h2>
+  <time datetime="2027-01-01">1 January 2027</time>
+</header>
+
+<p class="meaning">Something on the page jumps when you don't expect it, because something around it changed.</p>
+
+<div class="scenes">
+  <figure class="scene">
+    <svg viewBox="0 0 320 200" role="img" aria-label="An image loads late above the line you are reading and pushes that line down the page.">
+      <rect class="soft" x="16" y="16" width="150" height="12" rx="3"/>
+      <g class="appears">
+        <rect class="soft" x="16" y="40" width="288" height="80" rx="4"/>
+        <text class="quiet" x="28" y="106">Image that loaded late</text>
+        <rect class="blue-dash" x="17" y="42" width="198" height="24" rx="4"/>
+        <text x="28" y="59">It was here</text>
+        <path class="red-line" d="M222 54h22v90h-18m7 -6l-7 6l7 6"/>
+        <text class="red" x="252" y="149">Jump</text>
+      </g>
+      <g class="moves" style="--from: -90px">
+        <rect class="blue" x="16" y="132" width="200" height="24" rx="4"/>
+        <text class="on-blue" x="28" y="149">The line you are reading</text>
+        <rect class="soft" x="16" y="166" width="270" height="8" rx="3"/>
+        <rect class="soft" x="16" y="181" width="230" height="8" rx="3"/>
+      </g>
+      <rect class="frame" x="1" y="1" width="318" height="198" rx="4"/>
+    </svg>
+    <figcaption><b>On a web page.</b> An image loads late and pushes the text down.</figcaption>
+    <button type="button" data-replay>Replay the jump</button>
+  </figure>
+
+  <figure class="scene">
+    <svg viewBox="0 0 320 200" role="img" aria-label="The playback controls appear at the bottom of a video and push the subtitle up.">
+      <g class="appears">
+        <rect class="soft" x="2" y="152" width="316" height="46"/>
+        <path class="quiet-line" d="M14 159h292"/>
+        <path class="quiet" d="M18 171v16l13 -8z"/>
+        <rect class="blue-dash" x="61" y="167" width="198" height="24" rx="4"/>
+        <text class="middle" x="160" y="184">It was here</text>
+        <path class="red-line" d="M266 179h20v-53h-16m7 -6l-7 6l7 6"/>
+        <text class="red middle" x="286" y="112">Jump</text>
+      </g>
+      <g class="moves" style="--from: 53px">
+        <rect class="blue" x="60" y="114" width="200" height="24" rx="4"/>
+        <text class="on-blue middle" x="160" y="131">The subtitle you are reading</text>
+      </g>
+      <rect class="frame" x="1" y="1" width="318" height="198" rx="4"/>
+    </svg>
+    <figcaption><b>On a video.</b> The playback controls appear and push the subtitle up.</figcaption>
+    <button type="button" data-replay>Replay the jump</button>
+  </figure>
+</div>
+
+<dl>
+  <div>
+    <dt>Where I met it</dt>
+    <dd>In the same browser extension that shows two subtitle languages on a streaming site. The agent named it as something to prevent: subtitles could jump when a line gets longer or the playback controls appear.</dd>
+  </div>
+  <div>
+    <dt>Say it to an agent</dt>
+    <dd>"Prevent layout shift. The subtitles should stay in place when a line gets longer or the controls appear."</dd>
+  </div>
+  <div>
+    <dt>Source</dt>
+    <dd><a href="https://web.dev/articles/cls">web.dev: Cumulative Layout Shift</a></dd>
+  </div>
+</dl>
