@@ -5,24 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Phrasebook</title>
   <meta name="description" content="Terms I learnt while working with AI agents.">
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="icon.svg">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="terms.js"></script>
 </head>
-<body>
+<body class="listing">
   <header>
     <h1>Agent Phrasebook</h1>
     <p>Terms I learnt while working with AI agents.</p>
   </header>
   <main>
     <ul id="list"></ul>
-    <div id="term" hidden>
-      <div class="bar">
-        <a class="back" href="#">← All terms</a>
-        <p>In the pictures, <b class="blue-word">blue</b> is what you want to look at and <b class="red-word">red</b> is what goes wrong.</p>
-      </div>
-    </div>
+    <noscript><p>This page needs JavaScript to load the terms.</p></noscript>
   </main>
-  <noscript><p>This page needs JavaScript to load the terms.</p></noscript>
 </body>
 </html>

@@ -1,0 +1,62 @@
+<svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 448">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f4255"/><stop offset=".5" stop-color="#5f8f9b"/><stop offset=".82" stop-color="#e3c6a4"/><stop offset="1" stop-color="#f6cf9f"/>
+    </linearGradient>
+    <linearGradient id="street" x2="0" y2="1">
+      <stop offset="0" stop-color="#36505a"/><stop offset="1" stop-color="#13212a"/>
+    </linearGradient>
+    <radialGradient id="sun"><stop offset=".3" stop-color="#fff0cf"/><stop offset=".34" stop-color="#ffe2b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lamp"><stop offset="0" stop-color="#ffd58c" stop-opacity=".75"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#sky)"/>
+  <path d="M0 96q90-18 190-4t210-10v8q-110 20-210 12T0 106zM330 150q90-16 310-6v8q-190-6-310-2z" fill="#f4d9b8" opacity=".28"/>
+  <circle cx="250" cy="252" r="120" fill="url(#sun)"/>
+  <path d="M0 292q70-44 150-26t130 4q70-34 150-18t210-16v110H0z" fill="#86a09f"/>
+  <path d="M0 312q90-26 200-12t180-6q120-20 260 0v60H0z" fill="#5f8186"/>
+
+  <!-- Houses down the street -->
+  <g fill="#3a5866">
+    <path d="M128 346v-58l-10 1 44-27 44 27-10-1v58zM204 346v-44h-8l34-19 34 19h-8v44zM262 346v-34h72v34z"/>
+  </g>
+  <path d="M258 313l10-12h60l10 12z" fill="#2d4855"/>
+  <g fill="#ffd99a"><path d="M146 302h12v14h-12zM166 302h12v14h-12zM222 314h10v12h-10zM276 322h8v10h-8zM292 322h8v10h-8z"/></g>
+
+  <rect y="342" width="640" height="106" fill="url(#street)"/>
+  <path d="M0 342h640v5H0z" fill="#4c6770"/>
+  <g fill="#f6cf9f"><path d="M206 356h92v3h-92zM222 367h62v3h-62zM212 380h74v3h-74zM236 394h34v3h-34z" opacity=".35"/></g>
+
+  <!-- Near house on the left -->
+  <path d="M0 212l74 42v92H0z" fill="#253f4c"/>
+  <path d="M0 196l92 54-5 9L0 211z" fill="#172c37"/>
+  <path d="M18 274h30v36H18z" fill="#ffd99a"/><path d="M32 274h2v36h-2zM18 291h30v2H18z" fill="#253f4c"/>
+
+  <!-- Pole and wires -->
+  <g fill="none" stroke="#172c37" stroke-width="2" opacity=".85">
+    <path d="M0 92q50 26 106 30M0 110q50 26 106 30M106 122q180 78 330 40t204-92M106 140q180 76 330 42t204-84"/>
+  </g>
+  <path d="M103 88h7v260h-7zM84 118h45v5H84zM88 137h37v5H88z" fill="#172c37"/>
+  <rect x="111" y="152" width="13" height="26" rx="3" fill="#172c37"/>
+
+  <!-- Shop -->
+  <circle cx="500" cy="300" r="170" fill="url(#lamp)"/>
+  <path d="M404 222h206v126H404z" fill="#a98f74"/>
+  <path d="M404 222h206v10H404z" fill="#7f6a57"/>
+  <path d="M384 224l30-48h190l36 48z" fill="#2b4451"/>
+  <path d="M384 224h256v8H384z" fill="#172c37"/>
+  <path d="M414 176h190l4 6H410z" fill="#40606d"/>
+  <g stroke="#213844" stroke-width="2"><path d="M430 184l-14 38M462 184l-9 38M494 184l-4 38M526 184l3 38M558 184l10 38M590 184l17 38"/></g>
+  <rect x="418" y="250" width="92" height="66" fill="#ffe3a8"/>
+  <path d="M418 292h92v24h-92z" fill="#f2bd76"/>
+  <g fill="#8a5d42"><path d="M428 278h9v14h-9zM442 272h7v20h-7zM454 280h12v12h-12zM472 274h8v18h-8zM486 280h13v12h-13z"/></g>
+  <path d="M418 250h92v66h-92zM464 250v66" fill="none" stroke="#5b4536" stroke-width="5"/>
+  <path d="M414 316h100v7H414z" fill="#5b4536"/>
+  <rect x="530" y="246" width="62" height="102" fill="#ffd890"/>
+  <path d="M530 246h62v102h-62zM561 290v58" fill="none" stroke="#5b4536" stroke-width="5"/>
+  <path d="M526 244h70v44h-16v-3h-2v3h-16v-3h-2v3h-16v-3h-2v3h-16z" fill="#c4603f"/>
+  <circle cx="561" cy="265" r="9" fill="#f9e4c4"/>
+  <path d="M520 236v8" stroke="#172c37" stroke-width="2"/>
+  <rect x="510" y="244" width="20" height="27" rx="9" fill="#ef8a5c"/><path d="M510 252h20M510 258h20M510 264h20" stroke="#c4603f" stroke-width="1.5"/>
+  <path d="M398 348l4-22h18l4 22z" fill="#74503d"/><path d="M411 328q-20-8-16-26 12 4 15 16 0-20 12-26 6 18-6 36z" fill="#3f6b5a"/>
+  <path d="M424 356h170v3H424zM440 368h140v3H440zM462 382h96v3h-96z" fill="#ffd58c" opacity=".3"/>
+</svg>

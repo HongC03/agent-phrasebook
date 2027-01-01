@@ -1,67 +1,118 @@
-<header>
-  <h2>Layout shift</h2>
-  <time datetime="2027-01-01">1 January 2027</time>
-</header>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout shift | Agent Phrasebook</title>
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../icon.svg">
+  <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../terms.js"></script>
+</head>
+<body>
+  <a class="skip" href="#term">Skip to the term</a>
+  <header class="top"><a href="../index.html">Agent Phrasebook</a></header>
+  <div class="page">
+    <nav class="side" aria-label="Terms"><a class="back" href="../index.html">All terms</a></nav>
 
-<p class="meaning">Something on the page jumps when you don't expect it, because something around it changed.</p>
+    <main id="term" tabindex="-1">
+      <h1>Layout shift</h1>
+      <p class="meaning">Something on the page jumps when you don’t expect it, because something around it changed.</p>
+      <time datetime="2027-01-01">1 January 2027</time>
 
-<div class="scenes">
-  <figure class="scene">
-    <svg viewBox="0 0 320 200" role="img" aria-label="An image loads late above the line you are reading and pushes that line down the page.">
-      <rect class="soft" x="16" y="16" width="150" height="12" rx="3"/>
-      <g class="appears">
-        <rect class="soft" x="16" y="40" width="288" height="80" rx="4"/>
-        <text class="quiet" x="28" y="106">Image that loaded late</text>
-        <rect class="blue-dash" x="17" y="42" width="198" height="24" rx="4"/>
-        <text x="28" y="59">It was here</text>
-        <path class="red-line" d="M222 54h22v90h-18m7 -6l-7 6l7 6"/>
-        <text class="red" x="252" y="149">Jump</text>
-      </g>
-      <g class="moves" style="--from: -90px">
-        <rect class="blue" x="16" y="132" width="200" height="24" rx="4"/>
-        <text class="on-blue" x="28" y="149">The line you are reading</text>
-        <rect class="soft" x="16" y="166" width="270" height="8" rx="3"/>
-        <rect class="soft" x="16" y="181" width="230" height="8" rx="3"/>
-      </g>
-      <rect class="frame" x="1" y="1" width="318" height="198" rx="4"/>
-    </svg>
-    <figcaption><b>On a web page.</b> An image loads late and pushes the text down.</figcaption>
-    <button type="button" data-replay>Replay the jump</button>
-  </figure>
+      <div class="scenes">
+        <figure>
+          <svg viewBox="0 0 360 270" role="img" aria-label="An image loads late above the line you are reading and pushes that line down the page.">
+            <g class="lifted">
+              <rect class="window" x="20" y="24" width="320" height="222" rx="8"/>
+            </g>
+            <path class="window-top" d="M20 50V32a8 8 0 0 1 8-8h304a8 8 0 0 1 8 8v18z"/>
+            <path class="window-line" d="M20 50h320"/>
+            <g class="bone"><circle cx="33" cy="37" r="3"/><circle cx="43" cy="37" r="3"/><circle cx="53" cy="37" r="3"/></g>
+            <rect class="bone-soft" x="110" y="31" width="140" height="12" rx="6"/>
+            <!-- The page inside the window. This inner svg cuts off what runs past its bottom edge. -->
+            <svg x="20" y="51" width="320" height="195">
+              <rect class="bone" x="16" y="15" width="132" height="9" rx="3"/>
+              <rect class="window-card" x="240" y="15" width="66" height="96" rx="5"/>
+              <image style="clip-path: inset(0 round 3px)" href="../pictures/evening-street.svg" x="245" y="20" width="56" height="42" preserveAspectRatio="xMaxYMid slice"/>
+              <rect class="bone" x="246" y="70" width="44" height="4" rx="2"/>
+              <rect class="bone-soft" x="246" y="80" width="54" height="4" rx="2"/>
+              <rect class="bone-soft" x="246" y="89" width="36" height="4" rx="2"/>
+              <g class="appears">
+                <image style="clip-path: inset(0 round 6px)" href="../pictures/beach.svg" x="16" y="34" width="180" height="82" preserveAspectRatio="xMidYMid slice"/>
+                <rect class="plate" x="22" y="93" width="134" height="17" rx="4"/>
+                <text class="subtitle small" x="89" y="105">Image that loaded late</text>
+                <rect class="look-gone" x="16" y="36" width="164" height="24" rx="5"/>
+                <text class="look-text" x="26" y="52">It was here</text>
+                <path class="wrong-halo" d="M184 48h20a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8h-15"/>
+                <path class="wrong-line" d="M184 48h20a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8h-17m6-5.500l-6 5.500 6 5.500"/>
+                <rect class="wrong-fill" x="192" y="80" width="40" height="18" rx="5"/>
+                <text class="on-wrong middle" x="212" y="93">Jump</text>
+              </g>
+              <g class="moves" style="--from: -88px">
+                <rect class="look-here" x="16" y="124" width="164" height="24" rx="5"/>
+                <text class="ink" x="26" y="140">The line you are reading</text>
+                <g class="bone-soft">
+                  <rect x="16" y="159" width="180" height="6" rx="3"/>
+                  <rect x="16" y="172" width="168" height="6" rx="3"/>
+                  <rect x="16" y="185" width="176" height="6" rx="3"/>
+                  <rect x="16" y="198" width="120" height="6" rx="3"/>
+                  <rect x="16" y="220" width="180" height="6" rx="3"/>
+                  <rect x="16" y="233" width="172" height="6" rx="3"/>
+                  <rect x="16" y="246" width="178" height="6" rx="3"/>
+                  <rect x="16" y="259" width="140" height="6" rx="3"/>
+                </g>
+              </g>
+            </svg>
+          </svg>
+          <figcaption><b>On a web page.</b> An image loads late and pushes the text down.</figcaption>
+          <button type="button" data-replay>Replay the jump</button>
+        </figure>
 
-  <figure class="scene">
-    <svg viewBox="0 0 320 200" role="img" aria-label="The playback controls appear at the bottom of a video and push the subtitle up.">
-      <g class="appears">
-        <rect class="soft" x="2" y="152" width="316" height="46"/>
-        <path class="quiet-line" d="M14 159h292"/>
-        <path class="quiet" d="M18 171v16l13 -8z"/>
-        <rect class="blue-dash" x="61" y="167" width="198" height="24" rx="4"/>
-        <text class="middle" x="160" y="184">It was here</text>
-        <path class="red-line" d="M266 179h20v-53h-16m7 -6l-7 6l7 6"/>
-        <text class="red middle" x="286" y="112">Jump</text>
-      </g>
-      <g class="moves" style="--from: 53px">
-        <rect class="blue" x="60" y="114" width="200" height="24" rx="4"/>
-        <text class="on-blue middle" x="160" y="131">The subtitle you are reading</text>
-      </g>
-      <rect class="frame" x="1" y="1" width="318" height="198" rx="4"/>
-    </svg>
-    <figcaption><b>On a video.</b> The playback controls appear and push the subtitle up.</figcaption>
-    <button type="button" data-replay>Replay the jump</button>
-  </figure>
-</div>
+        <figure>
+          <svg viewBox="0 0 360 270" role="img" aria-label="The playback controls appear at the bottom of a video and push the subtitle up.">
+            <g class="lifted">
+              <image class="round" href="../pictures/evening-street.svg" x="20" y="36" width="320" height="198" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <g class="appears">
+              <image style="clip-path: inset(0 round 0 0 8px 8px)" href="../pictures/shade.svg" x="20" y="154" width="320" height="80" preserveAspectRatio="none"/>
+              <rect class="track" x="32" y="193" width="296" height="3" rx="1.500"/>
+              <rect class="on-video" x="32" y="193" width="104" height="3" rx="1.500"/>
+              <circle class="on-video" cx="136" cy="194.500" r="4.500"/>
+            <path class="on-video" d="M35 208.5v13l10.500-6.500z"/>
+            <path class="on-video" d="M58 213h3l4-3.500v11l-4-3.500h-3z"/>
+            <path class="icon" d="M68.500 212.5q2 2.500 0 5M71.500 210.5q3.500 4.500 0 9"/>
+            <path class="icon" d="M313 214v-3.500h3.500M321 210.5h3.500v3.500M324.500 216v3.500h-3.500M316.500 219.5h-3.500v-3.500"/>
+              <rect class="look-gone on-dark" x="93" y="203" width="174" height="24" rx="5"/>
+              <text class="subtitle" x="180" y="219.300">It was here</text>
+              <path class="wrong-halo on-dark" d="M271 215h13a8 8 0 0 0 8-8v-51a8 8 0 0 0-8-8h-10m6-5.500l-6 5.500 6 5.500"/>
+              <path class="wrong-line on-dark" d="M271 215h13a8 8 0 0 0 8-8v-51a8 8 0 0 0-8-8h-10m6-5.500l-6 5.500 6 5.500"/>
+              <rect class="wrong-fill" x="272" y="166" width="40" height="18" rx="5"/>
+              <text class="on-wrong middle" x="292" y="179">Jump</text>
+            </g>
+            <g class="moves" style="--from: 67px">
+              <rect class="plate" x="93" y="136" width="174" height="24" rx="5"/>
+              <text class="subtitle" x="180" y="152.300">The subtitle you are reading</text>
+              <rect class="look on-dark" x="93" y="136" width="174" height="24" rx="5"/>
+            </g>
+          </svg>
+          <figcaption><b>On a video.</b> The playback controls appear and push the subtitle up.</figcaption>
+          <button type="button" data-replay>Replay the jump</button>
+        </figure>
+      </div>
+      <p class="key">In the pictures, <b class="look-word">blue</b> is what you want to look at and <b class="wrong-word">red</b> is what goes wrong.</p>
 
-<dl>
-  <div>
-    <dt>Where I met it</dt>
-    <dd>In a browser extension that shows two subtitle languages on a streaming site. The agent named it as something to prevent: subtitles could jump when a line gets longer or the playback controls appear.</dd>
+      <h2>Where I met it</h2>
+      <p>In a browser extension that shows two subtitle languages on a streaming site. The agent named it as something to prevent: subtitles could jump when a line gets longer or the playback controls appear.</p>
+
+      <h2>Say it to an agent</h2>
+      <blockquote>“Prevent layout shift. The subtitles should stay in place when a line gets longer or the controls appear.”</blockquote>
+
+      <h2>Source</h2>
+      <p><a href="https://web.dev/articles/cls">web.dev: Cumulative Layout Shift</a></p>
+    </main>
   </div>
-  <div>
-    <dt>Say it to an agent</dt>
-    <dd>"Prevent layout shift. The subtitles should stay in place when a line gets longer or the controls appear."</dd>
-  </div>
-  <div>
-    <dt>Source</dt>
-    <dd><a href="https://web.dev/articles/cls">web.dev: Cumulative Layout Shift</a></dd>
-  </div>
-</dl>
+</body>
+</html>
