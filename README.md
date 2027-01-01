@@ -1,6 +1,6 @@
-# The Word for That
+# Agent Phrasebook
 
-Terms I learnt while working with AI agents: https://hongc03.github.io/the-word-for-that/
+Terms I learnt while working with AI agents: https://hongc03.github.io/agent-phrasebook/
 
 ## Add a term
 
