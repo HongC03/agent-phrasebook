@@ -1,2 +1,3 @@
+safe-area
 viewport-clipping
 layout-shift

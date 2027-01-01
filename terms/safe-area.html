@@ -1,0 +1,56 @@
+<header>
+  <h2>Safe area</h2>
+  <time datetime="2027-01-01">1 January 2027</time>
+</header>
+
+<p class="meaning">The part of the screen where nothing gets cut off or covered, for example by a phone's camera notch, rounded corners or a toolbar.</p>
+
+<div class="scenes">
+  <figure class="scene">
+    <svg viewBox="0 0 320 200" role="img" aria-label="A phone on its side. The safe area is a rectangle that stays clear of the camera notch, the rounded corners and the system bar.">
+      <rect class="soft" x="1" y="1" width="318" height="198" rx="30"/>
+      <rect class="card" x="38" y="14" width="244" height="156"/>
+      <path class="quiet" d="M1 64h13a10 10 0 0 1 10 10v52a10 10 0 0 1 -10 10h-13z"/>
+      <rect class="quiet" x="110" y="183" width="100" height="5" rx="2.5"/>
+      <rect class="blue-dash" x="38" y="14" width="244" height="156"/>
+      <text x="50" y="34">Safe area</text>
+      <rect class="blue" x="70" y="84" width="180" height="24" rx="4"/>
+      <text class="on-blue middle" x="160" y="101">Important things go here</text>
+      <rect class="frame" x="1" y="1" width="318" height="198" rx="30"/>
+    </svg>
+    <figcaption><b>On a phone.</b> The safe area stays clear of the notch, the corners and the bar at the bottom.</figcaption>
+  </figure>
+
+  <figure class="scene">
+    <svg viewBox="0 0 320 200" role="img" aria-label="A video player. Both subtitle lines are stacked inside the safe area, above the space kept for the playback controls.">
+      <rect class="soft" x="1" y="1" width="318" height="198" rx="4"/>
+      <rect class="card" x="14" y="14" width="292" height="132"/>
+      <path class="quiet-line" d="M14 159h292"/>
+      <path class="quiet" d="M18 171v16l13 -8z"/>
+      <text class="quiet middle" x="160" y="184">Space kept for the controls</text>
+      <rect class="blue-dash" x="14" y="14" width="292" height="132"/>
+      <text x="26" y="34">Safe area</text>
+      <rect class="blue" x="100" y="88" width="120" height="22" rx="4"/>
+      <text class="on-blue middle" x="160" y="104" lang="ja">明日も来てね</text>
+      <rect class="blue" x="100" y="114" width="120" height="22" rx="4"/>
+      <text class="on-blue middle" x="160" y="130" lang="zh-Hant">明天也要來喔</text>
+      <rect class="frame" x="1" y="1" width="318" height="198" rx="4"/>
+    </svg>
+    <figcaption><b>On a video.</b> Both subtitle lines stay stacked inside it, above the playback controls.</figcaption>
+  </figure>
+</div>
+
+<dl>
+  <div>
+    <dt>Where I met it</dt>
+    <dd>In a browser extension that shows two subtitle languages on a streaming site. The plan was to keep space free for the playback controls and the screen edges. The cost is that longer dialogue takes more height. Staying inside the safe area also prevents <a href="#viewport-clipping">viewport clipping</a>.</dd>
+  </div>
+  <div>
+    <dt>Say it to an agent</dt>
+    <dd>"Keep both subtitle lines inside the safe area, above the playback controls and away from the screen edges."</dd>
+  </div>
+  <div>
+    <dt>Source</dt>
+    <dd><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env">MDN: safe-area-inset values</a></dd>
+  </div>
+</dl>

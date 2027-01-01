@@ -95,6 +95,7 @@ svg text { fill: var(--ink); font: 13px system-ui, sans-serif; }
 svg .middle { text-anchor: middle; }
 svg .frame { fill: none; stroke: var(--ink); stroke-width: 2; }
 svg .soft { fill: var(--soft); }
+svg .card { fill: var(--card); }
 svg .dash { fill: none; stroke: var(--quiet); stroke-width: 1.5; stroke-dasharray: 5 4; }
 svg .blue { fill: var(--blue); }
 svg .on-blue { fill: var(--on-blue); }
