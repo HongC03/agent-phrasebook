@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare the pictures | Agent Phrasebook</title>
+  <meta name="robots" content="noindex">
+  <!-- Links in the terms start from terms/, so they work here without a change. -->
+  <base href="terms/">
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    section { padding: var(--s6) var(--edge) var(--s8); background: var(--page); color: var(--text); }
+    .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--s6); margin-top: var(--s4); }
+    figure > a { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- For checking a new term, see AGENTS.md. The site does not link here. -->
+  <section><h1>Light</h1><div class="all"></div></section>
+  <section><h1>Dark</h1><div class="all"></div></section>
+  <script type="module">
+    async function read(url) {
+      const reply = await fetch(url, { cache: "no-cache" });
+      if (!reply.ok) throw new Error(`${url} did not load (${reply.status})`);
+      return reply.text();
+    }
+
+    // Shows light and dark together by giving each half its own copy of the colours in style.css.
+    const [light, dark] = document.querySelectorAll("section");
+    const rules = [...document.querySelector("link[rel=stylesheet]").sheet.cssRules];
+    const colours = (list) => [...list].find((rule) => rule.selectorText === ":root").style.cssText;
+    light.style.cssText = `${colours(rules)} color-scheme: light`;
+    dark.style.cssText = `${colours(rules)} ${colours(rules.find((rule) => rule.conditionText?.includes("dark")).cssRules)} color-scheme: dark`;
+
+    try {
+      const slugs = (await read("list.txt")).split(/\s+/).filter(Boolean);
+      const pages = await Promise.all(slugs.map((slug) => read(`${slug}.html`)));
+      pages.forEach((source, index) => {
+        const page = new DOMParser().parseFromString(source, "text/html");
+        page.querySelectorAll("figure").forEach((figure, number) => {
+          const name = document.createElement("a");
+          name.href = `${slugs[index]}.html`;
+          name.textContent = `${page.querySelector("h1").textContent}, picture ${number + 1}`;
+          figure.querySelector("button")?.remove();
+          figure.prepend(name);
+          for (const half of [light, dark]) half.querySelector(".all").append(document.importNode(figure, true));
+        });
+      });
+    } catch (error) {
+      light.append(`The pictures did not load: ${error.message}`);
+    }
+  </script>
+</body>
+</html>
