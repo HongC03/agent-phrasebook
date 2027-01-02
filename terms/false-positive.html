@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>False positive | Agent Phrasebook</title>
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../icon.svg">
+  <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../terms.js"></script>
+</head>
+<body>
+  <a class="skip" href="#term">Skip to the term</a>
+  <header class="top"><a href="../index.html">Agent Phrasebook</a></header>
+  <div class="page">
+    <nav class="side" aria-label="Terms"><a class="back" href="../index.html">All terms</a></nav>
+
+    <main id="term" tabindex="-1">
+      <h1>False positive</h1>
+      <p class="meaning">A check says it found something, but that thing isn’t really there.</p>
+      <time datetime="2027-01-02">2 January 2027</time>
+
+      <div class="scenes">
+        <figure>
+          <svg viewBox="0 0 360 270" role="img" aria-label="A spam folder with three emails. Two are spam, but the one in the middle is a real email from Mum about dinner.">
+            <g class="lifted">
+              <rect class="window" x="20" y="24" width="320" height="222" rx="8"/>
+            </g>
+            <path class="window-top" d="M20 50V32a8 8 0 0 1 8-8h304a8 8 0 0 1 8 8v18z"/>
+            <path class="window-line" d="M20 50h320M104 50v196"/>
+            <g class="bone"><circle cx="33" cy="37" r="3"/><circle cx="43" cy="37" r="3"/><circle cx="53" cy="37" r="3"/></g>
+            <rect class="bone-soft" x="110" y="31" width="140" height="12" rx="6"/>
+            <!-- The folders -->
+            <text x="36" y="76">Inbox</text>
+            <rect class="bone-soft" x="28" y="86" width="68" height="24" rx="5"/>
+            <text class="ink" x="36" y="102">Spam</text>
+            <rect class="bone-soft" x="36" y="122" width="40" height="6" rx="3"/>
+            <rect class="bone-soft" x="36" y="144" width="48" height="6" rx="3"/>
+            <!-- The emails in the spam folder -->
+            <circle class="bone" cx="130" cy="82" r="9"/>
+            <text x="148" y="80">You won a prize!</text>
+            <rect class="bone-soft" x="148" y="88" width="150" height="5" rx="2.500"/>
+            <rect class="look-here" x="112" y="114" width="220" height="62" rx="5"/>
+            <circle class="bone" cx="130" cy="145" r="9"/>
+            <text class="ink" x="148" y="137">Mum: Dinner on Sunday?</text>
+            <rect class="wrong-fill" x="148" y="147" width="126" height="18" rx="5"/>
+            <text class="on-wrong middle" x="211" y="160">Real email, not spam</text>
+            <circle class="bone" cx="130" cy="209" r="9"/>
+            <text x="148" y="207">Cheap watches, 90% off</text>
+            <rect class="bone-soft" x="148" y="215" width="132" height="5" rx="2.500"/>
+          </svg>
+          <figcaption><b>In an email app.</b> The spam filter catches a real email from Mum.</figcaption>
+        </figure>
+
+        <figure>
+          <svg viewBox="0 0 360 270" role="img" aria-label="A game is still loading at 60%, but the script watching it says that the game started.">
+            <g class="lifted">
+              <rect class="window" x="20" y="24" width="320" height="222" rx="8"/>
+            </g>
+            <path class="window-top" d="M20 50V32a8 8 0 0 1 8-8h304a8 8 0 0 1 8 8v18z"/>
+            <g class="bone"><circle cx="33" cy="37" r="3"/><circle cx="43" cy="37" r="3"/><circle cx="53" cy="37" r="3"/></g>
+            <rect class="bone-soft" x="110" y="31" width="140" height="12" rx="6"/>
+            <!-- The game -->
+            <image href="../pictures/beach.svg" x="20" y="50" width="320" height="134" preserveAspectRatio="xMidYMid slice"/>
+            <rect class="plate" x="110" y="96" width="140" height="42" rx="5"/>
+            <text class="subtitle" x="180" y="114">Loading 60%</text>
+            <rect class="track" x="122" y="124" width="116" height="3" rx="1.500"/>
+            <rect class="on-video" x="122" y="124" width="70" height="3" rx="1.500"/>
+            <rect class="look on-dark" x="110" y="96" width="140" height="42" rx="5"/>
+            <!-- What the script says -->
+            <text x="36" y="207">Script: watching the screen</text>
+            <text class="wrong-text" x="36" y="230">Script: game started</text>
+            <rect class="wrong-fill" x="168" y="217" width="62" height="18" rx="5"/>
+            <text class="on-wrong middle" x="199" y="230">Not yet</text>
+          </svg>
+          <figcaption><b>In a game script.</b> The script says the game started while it is still loading.</figcaption>
+        </figure>
+      </div>
+      <p class="key">In the pictures, <b class="look-word">blue</b> is what you want to look at and <b class="wrong-word">red</b> is what goes wrong.</p>
+
+      <h2>Where I met it</h2>
+      <p>In a script that plays a game by watching the screen. The agent was planning how to spot the moment a match starts, and wanted to count the times the script would say so too early.</p>
+
+      <h2>Say it to an agent</h2>
+      <blockquote>“Test the game start check for false positives. It should never say the game has started while it is still loading.”</blockquote>
+
+      <h2>Source</h2>
+      <p><a href="https://developers.google.com/machine-learning/crash-course/classification/thresholding">Google for Developers: Thresholds and the confusion matrix</a></p>
+    </main>
+  </div>
+</body>
+</html>
